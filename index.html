@@ -1,477 +1,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Leopold Glass — Machine Safety Windows · CNC Safety Glass · Maschinenschutzscheiben</title>
-  <meta name="description" content="Machine safety windows &amp; CNC safety glass for lathes, milling centres and transfer machines — resistance classes A–C, EN ISO 23125 &amp; EN ISO 16090-1:2022. Custom-cut, EU delivery, declaration of conformity included. Maschinenschutzscheiben &amp; Sicherheitsscheiben für Werkzeugmaschinen.">
-  <meta name="keywords" content="machine safety window, CNC safety window, CNC machine safety glass, CNC safety glass, machine guard window, protective viewing window, machine tool safety glazing, Maschinenschutzscheiben, Sicherheitsscheibe Werkzeugmaschine, Schutzscheibe Drehmaschine, Schutzscheibe Fräsmaschine, Maschinensicherheitsscheibe, EN ISO 23125, EN ISO 16090-1">
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --accent: #E8A020;
-      --accent-dim: #C47D10;
-      --surface: #F7F8F9;
-      --border: rgba(0,0,0,0.10);
-      --text: #1C2B3A;
-      --muted: #5A6B7A;
-      --font: 'IBM Plex Sans', system-ui, sans-serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --surface: #1A2330;
-        --border: rgba(255,255,255,0.10);
-        --text: #D4DDE5;
-        --muted: #7A8E9E;
-      }
-    }
-    body {
-      font-family: var(--font);
-      color: var(--text);
-      font-size: 15px;
-      line-height: 1.6;
-      background: #fff;
-      padding: 0 16px;
-    }
-    @media (prefers-color-scheme: dark) { body { background: #111820; } }
-    .wrap { max-width: 720px; margin: 0 auto; }
-
-    /* LANG */
-    .lang-bar { display: flex; gap: 8px; padding: 16px 0 0; justify-content: flex-end; }
-    .lang-btn { font-size: 12px; font-weight: 500; letter-spacing: .04em; padding: 4px 12px; border: 0.5px solid var(--border); border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; font-family: var(--font); transition: all .15s; }
-    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-    /* HERO */
-    .hero { border-top: 3px solid var(--accent); padding: 36px 0 28px; }
-    .hero-eyebrow { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-dim); font-weight: 500; margin-bottom: 10px; }
-    .hero-title { font-size: 30px; font-weight: 600; line-height: 1.2; max-width: 520px; margin-bottom: 14px; }
-    .hero-sub { font-size: 15px; color: var(--muted); max-width: 480px; margin-bottom: 24px; line-height: 1.65; }
-    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-    .badge { font-size: 11px; letter-spacing: .06em; padding: 4px 10px; border: 0.5px solid var(--border); border-radius: 3px; color: var(--muted); background: var(--surface); font-weight: 500; }
-    .badge-norm { border-color: var(--accent); color: var(--accent-dim); background: rgba(232,160,32,0.08); }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
-    .btn-primary { padding: 10px 22px; background: var(--accent); border: none; border-radius: 4px; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; font-family: var(--font); transition: background .15s; }
-    .btn-primary:hover { background: var(--accent-dim); }
-    .btn-sec { padding: 10px 22px; background: transparent; border: 0.5px solid var(--border); border-radius: 4px; color: var(--text); font-size: 14px; font-weight: 500; cursor: pointer; font-family: var(--font); transition: background .15s; }
-    .btn-sec:hover { background: var(--surface); }
-
-    /* LAYOUT */
-    .divider { border: none; border-top: 0.5px solid var(--border); margin: 28px 0; }
-    .sec-title { font-size: 11px; letter-spacing: .10em; text-transform: uppercase; color: var(--accent-dim); font-weight: 600; margin-bottom: 16px; }
-
-    /* USP */
-    .usp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 32px; }
-    .usp-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: 6px; padding: 16px; }
-    .usp-icon { font-size: 20px; color: var(--accent); margin-bottom: 8px; }
-    .usp-label { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
-    .usp-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
-
-    /* TABLE */
-    .res-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 8px; }
-    .res-table th { text-align: left; padding: 8px 10px; font-size: 11px; letter-spacing: .06em; font-weight: 600; color: var(--muted); border-bottom: 0.5px solid var(--border); }
-    .res-table td { padding: 9px 10px; border-bottom: 0.5px solid var(--border); vertical-align: middle; }
-    .res-table tr:last-child td { border-bottom: none; }
-    .class-badge { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 3px; letter-spacing: .04em; }
-    .ca { background: rgba(23,112,179,0.12); color: #17439A; }
-    .cb { background: rgba(27,120,80,0.12); color: #1B6050; }
-    .cc { background: rgba(160,40,20,0.12); color: #A02814; }
-    @media (prefers-color-scheme: dark) {
-      .ca { background: rgba(53,142,209,0.25); color: #7BB8E8; }
-      .cb { background: rgba(57,180,130,0.25); color: #6ECFAB; }
-      .cc { background: rgba(220,80,60,0.25); color: #E88A7A; }
-    }
-    .dim { color: var(--muted); font-size: 12px; }
-    .norm-note { font-size: 11px; color: var(--muted); background: var(--surface); border: 0.5px solid var(--border); border-radius: 4px; padding: 8px 12px; margin-bottom: 28px; }
-
-    /* CLIENTS */
-    .clients-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 8px; }
-    .client-pill { background: var(--surface); border: 0.5px solid var(--border); border-radius: 5px; padding: 10px 14px; }
-    .client-name { font-size: 12px; font-weight: 600; color: var(--text); line-height: 1.3; margin-bottom: 2px; }
-    .client-sector { font-size: 11px; color: var(--muted); }
-    .clients-note { font-size: 11px; color: var(--muted); margin-bottom: 28px; }
-
-    /* ABOUT */
-    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
-    .about-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
-    .about-text p { margin-bottom: 10px; }
-    .about-text p:last-child { margin-bottom: 0; }
-    .about-meta { background: var(--surface); border: 0.5px solid var(--border); border-radius: 6px; padding: 16px; font-size: 12px; }
-    .meta-row { display: flex; gap: 8px; padding: 5px 0; border-bottom: 0.5px solid var(--border); align-items: flex-start; }
-    .meta-row:last-child { border-bottom: none; }
-    .meta-icon { color: var(--accent); font-size: 14px; margin-top: 1px; flex-shrink: 0; width: 16px; }
-    .meta-label { color: var(--muted); min-width: 72px; flex-shrink: 0; }
-    .meta-val { color: var(--text); }
-
-    /* SHIPPING */
-    .shipping-box { border: 0.5px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 28px; }
-    .shipping-header { background: var(--surface); padding: 12px 16px; display: flex; align-items: center; gap: 10px; border-bottom: 0.5px solid var(--border); }
-    .shipping-header-icon { font-size: 18px; color: var(--accent); }
-    .shipping-header-text { font-size: 13px; font-weight: 600; }
-    .shipping-rows { display: grid; grid-template-columns: 1fr 1fr; }
-    .shipping-cell { padding: 12px 16px; border-right: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
-    .shipping-cell:nth-child(even) { border-right: none; }
-    .shipping-cell:nth-last-child(-n+2) { border-bottom: none; }
-    .shipping-cell-label { font-size: 11px; color: var(--muted); margin-bottom: 3px; }
-    .shipping-cell-val { font-size: 13px; font-weight: 500; }
-    .shipping-note { padding: 10px 16px; font-size: 11px; color: var(--muted); background: rgba(232,160,32,0.06); border-top: 0.5px solid var(--border); }
-
-    /* PROCESS */
-    .process { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 32px; }
-    .step { background: var(--surface); border: 0.5px solid var(--border); border-radius: 6px; padding: 14px 12px; }
-    .step-num { font-size: 18px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 6px; }
-    .step-label { font-size: 12px; font-weight: 600; margin-bottom: 3px; }
-    .step-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
-
-    /* FORM */
-    .form-wrap { background: var(--surface); border: 0.5px solid var(--border); border-radius: 8px; padding: 24px; margin-bottom: 8px; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px; }
-    .form-full { margin-bottom: 12px; }
-    .form-label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }
-    .form-input, .form-select, .form-textarea {
-      width: 100%; padding: 8px 10px; border: 0.5px solid var(--border);
-      border-radius: 4px; font-size: 13px; background: var(--surface);
-      color: var(--text); font-family: var(--font);
-    }
-    .form-textarea { height: 80px; resize: vertical; }
-    .form-note { font-size: 11px; color: var(--muted); margin-top: 10px; }
-
-    /* FOOTER */
-    .footer-bar { border-top: 0.5px solid var(--border); padding: 20px 0 32px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
-    .footer-brand { font-size: 13px; font-weight: 600; }
-    .footer-sub { font-size: 11px; color: var(--muted); }
-    .footer-contact { text-align: right; font-size: 12px; color: var(--muted); line-height: 1.7; }
-
-    /* RESPONSIVE */
-    @media (max-width: 600px) {
-      .usp-grid { grid-template-columns: 1fr 1fr; }
-      .clients-grid { grid-template-columns: 1fr 1fr; }
-      .process { grid-template-columns: 1fr 1fr; }
-      .about-grid { grid-template-columns: 1fr; }
-      .form-grid { grid-template-columns: 1fr; }
-      .shipping-rows { grid-template-columns: 1fr; }
-      .hero-title { font-size: 24px; }
-      .shipping-cell { border-right: none !important; }
-      .shipping-cell:nth-last-child(-n+2) { border-bottom: 0.5px solid var(--border) !important; }
-      .shipping-cell:last-child { border-bottom: none !important; }
-    }
-    @media (max-width: 400px) {
-      .clients-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Machine Safety Windows for CNC Machine Tools · EN ISO 23125 · Leopold Glass</title>
+<meta name="description" content="Complete safety viewing windows for lathes and machining centres: toughened glass + polycarbonate bonded in a frame. Classes A–C to EN ISO 23125, EU delivery, declaration of conformity.">
+<link rel="canonical" href="https://leopold.glass/">
+<link rel="alternate" hreflang="en" href="https://leopold.glass/">
+<link rel="alternate" hreflang="de" href="https://leopold.glass/de/">
+<link rel="alternate" hreflang="x-default" href="https://leopold.glass/">
+<meta property="og:title" content="Machine Safety Windows for CNC Machine Tools · EN ISO 23125 · Leopold Glass">
+<meta property="og:description" content="Complete safety viewing windows for lathes and machining centres: toughened glass + polycarbonate bonded in a frame. Classes A–C to EN ISO 23125, EU delivery, declaration of conformity.">
+<meta property="og:url" content="https://leopold.glass/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#E8A020;--accent-d:#B9770C;--ink:#16222E;--text:#22313F;--muted:#5D6D7C;--line:#DDE2E7;--surface:#F4F6F8;--dark:#16222E;--font:'IBM Plex Sans',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);font-size:16px;line-height:1.6;background:#fff}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:600;font-size:18px;text-decoration:none;color:var(--ink);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.logo i{display:block;width:22px;height:22px;border:3px solid var(--accent);border-radius:3px}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{font-size:14px;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--ink)}
+.lang{font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:4px 10px}
+.btn{display:inline-block;padding:12px 22px;background:var(--accent);color:#fff;border:0;border-radius:4px;font:600 15px var(--font);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--accent-d)}
+.btn.sm{padding:8px 16px;font-size:14px}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff}
+.btn.ghost:hover{background:rgba(255,255,255,.08)}
+.hero{background:var(--dark);color:#E6ECF1;padding:84px 0 0;overflow:hidden}
+.hero-g{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:16px}
+h1{font-size:46px;line-height:1.1;font-weight:600;color:#fff;letter-spacing:-.02em;margin-bottom:20px}
+.sub{font-size:18px;color:#B5C2CD;max-width:560px;margin-bottom:32px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.12);margin-top:72px}
+.fact{padding:22px 0 26px}
+.fact b{display:block;font-size:24px;color:#fff;font-weight:600}
+.fact span{font-size:13px;color:#91A1AF}
+.hero-art svg{width:100%;height:auto;display:block}
+section{padding:88px 0}
+section.alt{background:var(--surface)}
+h2{font-size:32px;line-height:1.2;font-weight:600;color:var(--ink);letter-spacing:-.015em;margin-bottom:36px;max-width:720px}
+.k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-d);font-weight:600;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:28px;border-top:3px solid var(--accent)}
+.card h3{font-size:18px;color:var(--ink);margin-bottom:10px;font-weight:600}
+.card p{font-size:15px;color:var(--muted)}
+.build{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.build svg{width:100%;height:auto}
+.note{font-size:15px;color:var(--muted);border-left:3px solid var(--accent);padding-left:18px}
+table{width:100%;border-collapse:collapse;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:14px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+td{padding:16px 18px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.cb_{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:3px}
+.ca{background:#E3EEF8;color:#17439A}.cb{background:#E2F1EA;color:#1B6050}.cc{background:#F7E4E0;color:#A02814}
+.need{margin-top:18px;font-size:15px;color:var(--muted)}
+.need strong{color:var(--ink)}
+.repl{background:var(--dark);color:#C9D4DD}
+.repl h2{color:#fff}
+.repl-g{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.repl p{font-size:17px;margin-bottom:28px}
+.meter{background:#0F1923;border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:32px}
+.bar{margin-bottom:22px}
+.bar:last-child{margin-bottom:0}
+.bar-l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:8px;color:#B5C2CD}
+.bar-t{height:14px;background:rgba(255,255,255,.08);border-radius:2px;overflow:hidden}
+.bar-f{height:100%;background:var(--accent)}
+.bar-f.low{background:#C2523C}
+.docs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.doc{padding:24px 0;border-top:2px solid var(--ink)}
+.doc h3{font-size:17px;color:var(--ink);margin-bottom:8px}
+.doc p{font-size:15px;color:var(--muted)}
+.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:28px}
+.lg{height:96px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:6px;background:#fff;padding:18px}
+.lg img{max-width:100%;max-height:48px;filter:grayscale(1);opacity:.75}
+.lg span{font-weight:600;font-size:15px;color:#8796A3;text-align:center;letter-spacing:.02em}
+.more{font-size:15px;color:var(--muted)}
+.more b{color:var(--ink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.step{padding-top:18px;border-top:1px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);display:block;font-size:28px;font-weight:600;color:var(--accent);margin-bottom:8px}
+.step h3{font-size:17px;color:var(--ink);margin-bottom:6px}
+.step p{font-size:15px;color:var(--muted)}
+.ship{margin-top:32px;font-size:15px;color:var(--muted)}
+.contact-g{display:grid;grid-template-columns:1.3fr .7fr;gap:48px}
+form{background:#fff;border:1px solid var(--line);border-radius:8px;padding:32px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+label{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #C9D1D8;border-radius:4px;font:15px var(--font);color:var(--text);background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical;margin-bottom:16px}
+.req{color:var(--accent-d)}
+.small{font-size:13px;color:var(--muted);margin-top:14px}
+.msg{display:none;padding:16px;border-radius:6px;margin-top:16px;font-size:15px}
+.msg.ok{display:block;background:#E2F1EA;color:#1B6050}
+.msg.err{display:block;background:#F7E4E0;color:#A02814}
+.side p{font-size:15px;color:var(--muted);margin-bottom:24px}
+.side dl{font-size:15px}
+.side dt{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+.side dd a{text-decoration:none;font-weight:500;color:var(--ink)}
+footer{background:var(--dark);color:#91A1AF;font-size:14px;padding:32px 0}
+.ft{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:#fff;font-weight:600}
+@media(max-width:900px){
+ nav{display:none}
+ .hero-g,.build,.repl-g,.contact-g{grid-template-columns:1fr}
+ .hero-art{max-width:420px}
+ h1{font-size:34px}
+ .cards,.docs{grid-template-columns:1fr}
+ .steps,.facts{grid-template-columns:1fr 1fr}
+ .logos{grid-template-columns:repeat(2,1fr)}
+ section{padding:64px 0}
+ h2{font-size:26px}
+}
+@media(max-width:560px){.fg{grid-template-columns:1fr}.hd .btn{display:none}td,th{padding:12px 10px;font-size:14px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Sklo Leopold s.r.o.","alternateName":"Leopold Glass","url":"https://leopold.glass","email":"info@sklarnaleopold.cz","telephone":"+420777716326","vatID":"CZ21989184","address":{"@type":"PostalAddress","addressLocality":"Oslavany","addressCountry":"CZ"}}</script>
 </head>
 <body>
-<div class="wrap">
+<header><div class="w hd">
+<a class="logo" href="/"><i></i>Leopold Glass</a>
+<nav><a href="#products">Products</a><a href="#classes">Resistance classes</a><a href="#replacement">Replacement</a><a href="#references">References</a><a href="#contact">Contact</a></nav>
+<a class="lang" href="/de/" hreflang="de">Deutsch</a>
+<a class="btn sm" href="#contact">Request a quote</a>
+</div></header>
 
-  <div class="lang-bar">
-    <button class="lang-btn active" onclick="setLang('en')">EN</button>
-    <button class="lang-btn" onclick="setLang('de')">DE</button>
-  </div>
-
-  <!-- HERO -->
-  <div class="hero">
-    <div class="hero-eyebrow" data-en="Machine safety windows · CNC safety glass · EU delivery" data-de="Maschinenschutzscheiben · Sicherheitsverglasung für Werkzeugmaschinen">Machine safety windows · CNC safety glass · EU delivery</div>
-    <h1 class="hero-title" data-en="Protective viewing windows. Manufactured to standard." data-de="Schutzscheiben für Werkzeugmaschinen. Normgerecht gefertigt.">Protective viewing windows. Manufactured to standard.</h1>
-    <p class="hero-sub" data-en="Leopold Glass supplies machine safety windows and CNC safety glass for lathes, milling centres, and transfer machines — resistance classes A through C, in accordance with current EN ISO 23125 and EN ISO 16090-1. Fast lead times, EU delivery." data-de="Leopold Glass liefert Maschinenschutzscheiben und Sicherheitsscheiben für Drehmaschinen, Fräszentren und Transfermaschinen – Widerstandsklassen A bis C, gemäß aktueller EN ISO 23125 und EN ISO 16090-1. Kurze Lieferzeiten, EU-weit.">Leopold Glass supplies machine safety windows and CNC safety glass for lathes, milling centres, and transfer machines — resistance classes A through C, in accordance with current EN ISO 23125 and EN ISO 16090-1. Fast lead times, EU delivery.</p>
-    <div class="hero-badges">
-      <span class="badge badge-norm">EN ISO 23125</span>
-      <span class="badge badge-norm">EN ISO 16090-1:2022</span>
-      <span class="badge" data-en="Classes A₁–C₃" data-de="Klassen A₁–C₃">Classes A₁–C₃</span>
-      <span class="badge" data-en="Custom dimensions" data-de="Sondermaße">Custom dimensions</span>
-      <span class="badge" data-en="EU delivery" data-de="EU-Lieferung">EU delivery</span>
-      <span class="badge" data-en="Machine safety windows · CNC safety glass" data-de="Maschinenschutzscheiben">Maschinenschutzscheiben</span>
-    </div>
-    <div class="cta-row">
-      <button class="btn-primary" onclick="document.getElementById('quote-form').scrollIntoView({behavior:'smooth'})" data-en="Request a quote" data-de="Angebot anfragen">Request a quote</button>
-      <button class="btn-sec" onclick="document.getElementById('classes').scrollIntoView({behavior:'smooth'})" data-en="Resistance classes" data-de="Widerstandsklassen">Resistance classes</button>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- USP -->
-  <div class="usp-grid">
-    <div class="usp-card">
-      <div class="usp-icon">⚡</div>
-      <div class="usp-label" data-en="Fast turnaround" data-de="Schnelle Lieferung">Fast turnaround</div>
-      <div class="usp-desc" data-en="Standard sizes in stock. Custom cut-to-size within days." data-de="Standardmaße auf Lager. Sonderanfertigung in wenigen Tagen.">Standard sizes in stock. Custom cut-to-size within days.</div>
-    </div>
-    <div class="usp-card">
-      <div class="usp-icon">✓</div>
-      <div class="usp-label" data-en="Norm-compliant" data-de="Normkonform">Norm-compliant</div>
-      <div class="usp-desc" data-en="Materials and thicknesses verified against EN ISO 23125 Table A.2 and B.1." data-de="Materialien und Stärken geprüft nach EN ISO 23125 Tabelle A.2 und B.1.">Materials and thicknesses verified against EN ISO 23125 Table A.2 and B.1.</div>
-    </div>
-    <div class="usp-card">
-      <div class="usp-icon">€</div>
-      <div class="usp-label" data-en="Competitive pricing" data-de="Wettbewerbsfähige Preise">Competitive pricing</div>
-      <div class="usp-desc" data-en="Lower overhead than larger suppliers. Volume discounts available." data-de="Geringere Overheadkosten als Großanbieter. Mengenrabatte möglich.">Lower overhead than larger suppliers. Volume discounts available.</div>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- RESISTANCE CLASSES -->
-  <div id="classes">
-    <div class="sec-title" data-en="Resistance classes — EN ISO 23125, Table A.2" data-de="Widerstandsklassen — EN ISO 23125, Tabelle A.2">Resistance classes — EN ISO 23125, Table A.2</div>
-    <table class="res-table">
-      <thead>
-        <tr>
-          <th data-en="Class" data-de="Klasse">Class</th>
-          <th data-en="Chuck ø (mm)" data-de="Spannfutter ø (mm)">Chuck ø (mm)</th>
-          <th data-en="Projectile" data-de="Projektil">Projectile</th>
-          <th data-en="Max. impact energy" data-de="Max. Auftreffenergie">Max. impact energy</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="class-badge ca">A₁–A₃</span></td>
-          <td class="dim">&lt; 130</td>
-          <td class="dim">30×19 mm / 0.625 kg</td>
-          <td>310–2 000 J</td>
-        </tr>
-        <tr>
-          <td><span class="class-badge cb">B₁–B₃</span></td>
-          <td class="dim">130–260</td>
-          <td class="dim">40×25 mm / 1.25 kg</td>
-          <td>1 562–4 000 J</td>
-        </tr>
-        <tr>
-          <td><span class="class-badge cc">C₁–C₃</span></td>
-          <td class="dim">260–500</td>
-          <td class="dim">50×30 mm / 2.50 kg</td>
-          <td>3 124–8 000 J</td>
-        </tr>
-      </tbody>
-    </table>
-    <div class="norm-note">
-      <div style="padding: 8px 12px; border-bottom: 0.5px solid var(--border); font-size: 11px; color: var(--muted);">
-        <span data-en="EN ISO 23125 (current version confirmed 2024) · EN ISO 16090-1:2022 (latest edition, replaces 2017). We monitor norm revisions and update specifications accordingly." data-de="EN ISO 23125 (aktuelle Version bestätigt 2024) · EN ISO 16090-1:2022 (aktuelle Ausgabe, ersetzt 2017). Wir beobachten Normrevisionen und aktualisieren Spezifikationen entsprechend.">EN ISO 23125 (current version confirmed 2024) · EN ISO 16090-1:2022 (latest edition, replaces 2017). We monitor norm revisions and update specifications accordingly.</span>
-      </div>
-      <div style="padding: 8px 12px; border-bottom: 0.5px solid var(--border); font-size: 11px; color: var(--muted);">
-        <span data-en="<strong style='color:var(--text)'>Certified composition:</strong> All glazing compositions are type-tested and certified in accordance with EN ISO 23125 Annex B. A declaration of conformity is issued with every order." data-de="<strong style='color:var(--text)'>Geprüfte Zusammensetzung:</strong> Alle Verglasungskompositionen sind typgeprüft und zertifiziert gemäß EN ISO 23125 Anhang B. Mit jeder Bestellung wird eine Konformitätserklärung ausgestellt."><strong style="color:var(--text)">Certified composition:</strong> All glazing compositions are type-tested and certified in accordance with EN ISO 23125 Annex B. A declaration of conformity is issued with every order.</span>
-      </div>
-      <div style="padding: 8px 12px; font-size: 11px; color: var(--muted);">
-        <span data-en="<strong style='color:var(--text)'>To get a quote, we need:</strong> width × height × thickness (mm) + resistance class. Hole positions and edge treatment can follow later." data-de="<strong style='color:var(--text)'>Für ein Angebot benötigen wir:</strong> Breite × Höhe × Stärke (mm) + Widerstandsklasse. Bohrungspositionen und Kantenbearbeitung können später folgen."><strong style="color:var(--text)">To get a quote, we need:</strong> width × height × thickness (mm) + resistance class. Hole positions and edge treatment can follow later.</span>
-      </div>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- CLIENTS -->
-  <div class="sec-title" data-en="Selected customers" data-de="Ausgewählte Kunden">Selected customers</div>
-  <div class="clients-grid">
-    <div class="client-pill">
-      <div class="client-name">Škoda Auto a.s.</div>
-      <div class="client-sector" data-en="Automotive" data-de="Automotive">Automotive</div>
-    </div>
-    <div class="client-pill">
-      <div class="client-name">THK RHYTHM AUTOMOTIVE CZECH a.s.</div>
-      <div class="client-sector" data-en="Automotive components" data-de="Automobilzulieferer">Automotive components</div>
-    </div>
-    <div class="client-pill">
-      <div class="client-name">Teijin Automotive Technologies Czech s.r.o.</div>
-      <div class="client-sector" data-en="Automotive components" data-de="Automobilzulieferer">Automotive components</div>
-    </div>
-    <div class="client-pill">
-      <div class="client-name">FERMAT CZ s.r.o.</div>
-      <div class="client-sector" data-en="Machine tool manufacturer" data-de="Werkzeugmaschinenhersteller">Machine tool manufacturer</div>
-    </div>
-    <div class="client-pill">
-      <div class="client-name">JULI Motorenwerk s.r.o.</div>
-      <div class="client-sector" data-en="Engine manufacturing" data-de="Motorenfertigung">Engine manufacturing</div>
-    </div>
-    <div class="client-pill">
-      <div class="client-name">ExperBuy Deutschland GmbH</div>
-      <div class="client-sector" data-en="Industrial procurement · DE" data-de="Industrieeinkauf · DE">Industrial procurement · DE</div>
-    </div>
-    <div class="client-pill">
-      <div class="client-name">ZETOR TRACTORS a.s.</div>
-      <div class="client-sector" data-en="Agricultural machinery" data-de="Landmaschinen">Agricultural machinery</div>
-    </div>
-    <div class="client-pill">
-      <div class="client-name">DAKO-CZ a.s.</div>
-      <div class="client-sector" data-en="Railway braking systems" data-de="Eisenbahnbremssysteme">Railway braking systems</div>
-    </div>
-    <div class="client-pill">
-      <div class="client-name">Slovácké strojírny a.s.</div>
-      <div class="client-sector" data-en="Heavy engineering" data-de="Schwermaschinenbau">Heavy engineering</div>
-    </div>
-  </div>
-  <p class="clients-note" data-en="References available on request." data-de="Referenzen auf Anfrage erhältlich.">References available on request.</p>
-
-  <hr class="divider">
-
-  <!-- ABOUT -->
-  <div class="sec-title" data-en="About Leopold Glass" data-de="Über Leopold Glass">About Leopold Glass</div>
-  <div class="about-grid">
-    <div class="about-text">
-      <p data-en="Leopold Glass (Sklo Leopold s.r.o.) is a specialist glass processor based in the Czech Republic with over a decade of experience in safety and technical glazing." data-de="Leopold Glass (Sklo Leopold s.r.o.) ist ein spezialisierter Glasverarbeiter aus Tschechien mit langjähriger Erfahrung in Sicherheits- und Technischem Glas.">Leopold Glass (Sklo Leopold s.r.o.) is a specialist glass processor based in the Czech Republic with over a decade of experience in safety and technical glazing.</p>
-      <p data-en="Our core capabilities include VSG lamination, slumping, bending, and custom safety glazing for industrial applications. Machine viewing windows are a regular part of our production, supplied to machine tool manufacturers across the EU." data-de="Unsere Kernkompetenzen umfassen VSG-Laminierung, Slumping, Biegen und individuelle Sicherheitsverglasung für industrielle Anwendungen. Schutzscheiben für Werkzeugmaschinen sind ein fester Bestandteil unserer Produktion – geliefert an Maschinenhersteller in der gesamten EU.">Our core capabilities include VSG lamination, slumping, bending, and custom safety glazing for industrial applications. Machine viewing windows are a regular part of our production, supplied to machine tool manufacturers across the EU.</p>
-      <p data-en="We work directly — no intermediaries — which means shorter lead times and straightforward communication." data-de="Wir arbeiten direkt – ohne Zwischenhändler – was kürzere Lieferzeiten und unkomplizierte Kommunikation bedeutet.">We work directly — no intermediaries — which means shorter lead times and straightforward communication.</p>
-    </div>
-    <div class="about-meta">
-      <div class="meta-row">
-        <span class="meta-icon">🏢</span>
-        <span class="meta-label" data-en="Company" data-de="Firma">Company</span>
-        <span class="meta-val">Sklo Leopold s.r.o.</span>
-      </div>
-      <div class="meta-row">
-        <span class="meta-icon">📍</span>
-        <span class="meta-label" data-en="Address" data-de="Adresse">Address</span>
-        <span class="meta-val">Oslavany, Czech Republic</span>
-      </div>
-      <div class="meta-row">
-        <span class="meta-icon">🪪</span>
-        <span class="meta-label">IČO / VAT</span>
-        <span class="meta-val">CZ21989184</span>
-      </div>
-      <div class="meta-row">
-        <span class="meta-icon">✉</span>
-        <span class="meta-label">Email</span>
-        <span class="meta-val">info@sklarnaleopold.cz</span>
-      </div>
-      <div class="meta-row">
-        <span class="meta-icon">🌐</span>
-        <span class="meta-label">Web</span>
-        <span class="meta-val">leopold.glass</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- SHIPPING -->
-  <div class="sec-title" data-en="Shipping &amp; delivery" data-de="Versand &amp; Lieferung">Shipping &amp; delivery</div>
-  <div class="shipping-box">
-    <div class="shipping-header">
-      <span class="shipping-header-icon">🚚</span>
-      <span class="shipping-header-text" data-en="EU-wide courier delivery — all orders shipped with professional glass packaging" data-de="EU-weiter Kurierversand — alle Bestellungen mit professioneller Glasverpackung">EU-wide courier delivery — all orders shipped with professional glass packaging</span>
-    </div>
-    <div class="shipping-rows">
-      <div class="shipping-cell">
-        <div class="shipping-cell-label" data-en="Coverage" data-de="Liefergebiet">Coverage</div>
-        <div class="shipping-cell-val" data-en="All EU countries" data-de="Alle EU-Länder">All EU countries</div>
-      </div>
-      <div class="shipping-cell">
-        <div class="shipping-cell-label" data-en="Carrier" data-de="Spediteur">Carrier</div>
-        <div class="shipping-cell-val" data-en="Courier (glazing specialist packaging)" data-de="Kurier (Glasspezialverpackung)">Courier (glazing specialist packaging)</div>
-      </div>
-      <div class="shipping-cell">
-        <div class="shipping-cell-label" data-en="Shipping cost" data-de="Versandkosten">Shipping cost</div>
-        <div class="shipping-cell-val" data-en="Calculated and confirmed with quotation" data-de="Wird mit dem Angebot berechnet und bestätigt">Calculated and confirmed with quotation</div>
-      </div>
-      <div class="shipping-cell">
-        <div class="shipping-cell-label" data-en="VAT" data-de="MwSt.">VAT</div>
-        <div class="shipping-cell-val" data-en="EU B2B: reverse charge applies" data-de="EU B2B: Reverse-Charge-Verfahren">EU B2B: reverse charge applies</div>
-      </div>
-    </div>
-    <div class="shipping-note">
-      <span data-en="Shipping cost depends on dimensions, weight, and destination — it will be included in your quote. No hidden charges." data-de="Versandkosten hängen von Abmessungen, Gewicht und Zielort ab – sie sind im Angebot enthalten. Keine versteckten Kosten.">Shipping cost depends on dimensions, weight, and destination — it will be included in your quote. No hidden charges.</span>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- PROCESS -->
-  <div class="sec-title" data-en="How it works" data-de="Ablauf">How it works</div>
-  <div class="process">
-    <div class="step">
-      <div class="step-num">01</div>
-      <div class="step-label" data-en="Enquiry" data-de="Anfrage">Enquiry</div>
-      <div class="step-desc" data-en="Send dimensions, resistance class, quantity." data-de="Maße, Klasse, Menge senden.">Send dimensions, resistance class, quantity.</div>
-    </div>
-    <div class="step">
-      <div class="step-num">02</div>
-      <div class="step-label" data-en="Quotation" data-de="Angebot">Quotation</div>
-      <div class="step-desc" data-en="Quote incl. shipping within 1 business day." data-de="Angebot inkl. Versand innerhalb eines Werktages.">Quote incl. shipping within 1 business day.</div>
-    </div>
-    <div class="step">
-      <div class="step-num">03</div>
-      <div class="step-label" data-en="Production" data-de="Fertigung">Production</div>
-      <div class="step-desc" data-en="Cut, edge-finished, drilled to drawing." data-de="Zuschnitt, Kantenbearbeitung, Bohrung nach Zeichnung.">Cut, edge-finished, drilled to drawing.</div>
-    </div>
-    <div class="step">
-      <div class="step-num">04</div>
-      <div class="step-label" data-en="Delivery" data-de="Lieferung">Delivery</div>
-      <div class="step-desc" data-en="Packed, labelled, shipped with declaration of conformity." data-de="Verpackt, etikettiert, versandt mit Konformitätserklärung.">Packed, labelled, shipped with declaration of conformity.</div>
-    </div>
-  </div>
-
-  <hr class="divider">
-
-  <!-- FORM -->
-  <div class="sec-title" data-en="Request a quote" data-de="Angebot anfragen">Request a quote</div>
-  <div class="form-wrap" id="quote-form">
-    <form action="https://formspree.io/f/xojoqqpw" method="POST">
-      <div class="form-grid">
-        <div>
-          <label class="form-label" for="company" data-en="Company" data-de="Unternehmen">Company</label>
-          <input class="form-input" type="text" id="company" name="company" placeholder="Acme GmbH" required />
-        </div>
-        <div>
-          <label class="form-label" for="contact" data-en="Contact name" data-de="Ansprechpartner">Contact name</label>
-          <input class="form-input" type="text" id="contact" name="contact" required />
-        </div>
-        <div>
-          <label class="form-label" for="email" data-en="Email" data-de="E-Mail">Email</label>
-          <input class="form-input" type="email" id="email" name="email" required />
-        </div>
-        <div>
-          <label class="form-label" for="phone" data-en="Phone (optional)" data-de="Telefon (optional)">Phone (optional)</label>
-          <input class="form-input" type="tel" id="phone" name="phone" />
-        </div>
-      </div>
-      <div class="form-grid">
-        <div>
-          <label class="form-label" for="class" data-en="Resistance class" data-de="Widerstandsklasse">Resistance class</label>
-          <select class="form-select" id="class" name="resistance_class">
-            <option value="">–</option>
-            <option>A₁ / A₂ / A₃</option>
-            <option>B₁ / B₂ / B₃</option>
-            <option>C₁ / C₂ / C₃</option>
-            <option data-en="Not sure" data-de="Nicht sicher">Not sure</option>
-          </select>
-        </div>
-        <div>
-          <label class="form-label" for="qty" data-en="Quantity (pcs)" data-de="Anzahl (Stk.)">Quantity (pcs)</label>
-          <input class="form-input" type="number" id="qty" name="quantity" min="1" placeholder="1" />
-        </div>
-      </div>
-      <div class="form-full">
-        <label class="form-label" for="notes" data-en="Dimensions (W × H × thickness in mm)" data-de="Maße (B × H × Stärke in mm)">Dimensions (W × H × thickness in mm)</label>
-        <textarea class="form-textarea" id="notes" name="notes" placeholder="e.g. 400 × 300 × 10 mm"></textarea>
-        <p style="font-size:11px; color:var(--muted); margin-top:4px;" data-en="Width, height and thickness are all we need to quote. Hole positions and edge finish can follow later." data-de="Breite, Höhe und Stärke genügen für ein Angebot. Bohrpositionen und Kantenbearbeitung können später folgen.">Width, height and thickness are all we need to quote. Hole positions and edge finish can follow later.</p>
-      </div>
-      <button class="btn-primary" type="submit" data-en="Send enquiry" data-de="Anfrage senden">Send enquiry</button>
-      <p class="form-note" data-en="Or email us directly: info@sklarnaleopold.cz — we reply within 1 business day." data-de="Oder direkt schreiben: info@sklarnaleopold.cz — Antwort innerhalb eines Werktages.">Or email us directly: info@sklarnaleopold.cz — we reply within 1 business day.</p>
-    </form>
-  </div>
-
-  <!-- FOOTER -->
-  <div class="footer-bar">
-    <div>
-      <div class="footer-brand">Leopold Glass</div>
-      <div class="footer-sub" data-en="Sklo Leopold s.r.o. · Oslavany, Czech Republic · CZ21989184" data-de="Sklo Leopold s.r.o. · Oslavany, Tschechische Republik · CZ21989184">Sklo Leopold s.r.o. · Oslavany, Czech Republic · CZ21989184</div>
-      <div class="footer-sub" style="margin-top:4px;" data-en="Manufacturer of safety glazing · EU delivery" data-de="Hersteller von Sicherheitsverglasung · EU-Lieferung">Manufacturer of safety glazing · EU delivery</div>
-    </div>
-    <div class="footer-contact">
-      <div>info@sklarnaleopold.cz</div>
-      <div>leopold.glass</div>
-    </div>
-  </div>
-
+<div class="hero"><div class="w">
+<div class="hero-g">
+<div>
+<div class="eyebrow">Machine safety windows · EN ISO 23125 · EN ISO 16090-1</div>
+<h1>Safety windows for machine tools. Ready to install.</h1>
+<p class="sub">We build complete viewing windows — toughened glass and polycarbonate bonded into a frame — for lathes, machining centres and transfer machines. Resistance classes A to C, delivered across the EU with a declaration of conformity.</p>
+<div class="ctas"><a class="btn" href="#contact">Request a quote</a><a class="btn ghost" href="#classes">See resistance classes</a></div>
 </div>
+<div class="hero-art"><svg viewBox="0 0 420 360" role="img" aria-label="Window panel">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9FC4D8" stop-opacity=".55"/><stop offset="1" stop-color="#5D8EA8" stop-opacity=".25"/></linearGradient>
+<linearGradient id="p" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E6EEF2" stop-opacity=".35"/><stop offset="1" stop-color="#C9D6DD" stop-opacity=".12"/></linearGradient></defs>
+<g transform="translate(40 40) skewY(-14)">
+ <rect x="150" y="70" width="210" height="190" rx="6" fill="none" stroke="#7C8C99" stroke-width="16"/>
+ <rect x="95" y="95" width="190" height="170" rx="3" fill="url(#p)" stroke="#C9D6DD" stroke-width="2"/>
+ <rect x="40" y="120" width="190" height="170" rx="3" fill="url(#g)" stroke="#9FC4D8" stroke-width="2"/>
+ <line x1="60" y1="140" x2="110" y2="140" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>
+ <line x1="60" y1="152" x2="90" y2="152" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+</g>
+<g font-family="IBM Plex Sans,sans-serif" font-size="12" fill="#91A1AF" letter-spacing=".06em">
+ <text x="58" y="352">ESG</text><text x="140" y="352">PC</text><text x="232" y="352">FRAME</text>
+ <circle cx="50" cy="348" r="4" fill="#9FC4D8"/><circle cx="132" cy="348" r="4" fill="#C9D6DD"/><circle cx="224" cy="348" r="4" fill="#7C8C99"/>
+</g></svg></div>
+</div>
+<div class="facts"><div class=fact><b>A₁–C₃</b><span>resistance classes</span></div><div class=fact><b>1 day</b><span>to your quote</span></div><div class=fact><b>4–6 weeks</b><span>production</span></div><div class=fact><b>since 1991</b><span>family glass workshop</span></div></div>
+</div></div>
+
+<section id="products"><div class="w">
+<div class="k">Products</div>
+<h2>What we supply</h2>
+<div class="cards"><div class=card><h3>Complete window panels</h3><p>Toughened glass on the machine side, polycarbonate as the retaining layer, bonded and sealed in a frame — optionally with an air gap. Built to your drawing.</p></div><div class=card><h3>Glazing for your frames</h3><p>Machine builders send us their own frames and we glaze them in series, panel after panel, to the same specification.</p></div><div class=card><h3>Replacement windows</h3><p>Like-for-like replacement of aged windows on machines in use, measured from your drawing or the old panel.</p></div></div>
+</div></section>
+
+<section class="alt"><div class="w build">
+<div><svg viewBox="0 0 620 380" role="img" aria-label="Toughened glass (ESG), Polycarbonate, Frame">
+<g font-family="IBM Plex Sans,sans-serif">
+<text x="60" y="20" font-size="11" font-weight="600" fill="#B9770C" letter-spacing=".1em">MACHINE SIDE</text>
+<text x="260" y="38" font-size="11" font-weight="600" fill="#5D6D7C" letter-spacing=".1em" text-anchor="end">OPERATOR SIDE</text>
+<path d="M20 50 L50 70 M20 90 L50 100 M20 130 L50 128" stroke="#C2523C" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="#C2523C"/></marker></defs>
+<rect x="60" y="44" width="200" height="22" fill="#5D6D7C"/>
+<rect x="60" y="334" width="200" height="22" fill="#5D6D7C"/>
+<rect x="66" y="66" width="22" height="268" fill="#9FC4D8" fill-opacity=".75" stroke="#5D8EA8"/>
+<rect x="88" y="66" width="46" height="268" fill="#F4F6F8" stroke="#DDE2E7" stroke-dasharray="4 4"/>
+<rect x="134" y="66" width="60" height="268" fill="#E3EAEE" stroke="#9AAAB6"/>
+<rect x="60" y="66" width="6" height="268" fill="#22313F"/><rect x="194" y="66" width="6" height="268" fill="#22313F"/>
+<rect x="200" y="66" width="60" height="268" fill="#fff"/>
+<g stroke="#9AAAB6" stroke-width="1"><line x1="77" y1="190" x2="300" y2="110"/><line x1="111" y1="200" x2="300" y2="190"/><line x1="164" y1="210" x2="300" y2="270"/><line x1="230" y1="345" x2="300" y2="345"/></g>
+<g font-size="15" font-weight="600" fill="#16222E">
+<text x="310" y="106">Toughened glass (ESG)</text><text x="310" y="186">Air gap (optional)</text><text x="310" y="266">Polycarbonate</text><text x="310" y="341">Frame</text></g>
+<g font-size="13" fill="#5D6D7C">
+<text x="310" y="125">protects the PC from coolant and chips</text><text x="310" y="285">absorbs the impact energy</text><text x="310" y="360">bonded and sealed all round</text></g>
+</g></svg></div>
+<div><div class="k">How a window is built</div><p class="note">The build-up — polycarbonate thickness, glass thickness and frame — is specified per resistance class and machine. For class C3 (up to 8,000 J) that means at least 15 mm polycarbonate plus toughened glass on the machine side.</p></div>
+</div></section>
+
+<section id="classes"><div class="w">
+<div class="k">Resistance classes</div>
+<h2>Resistance classes — EN ISO 23125, Table A.2</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Class</th><th>Chuck ø (mm)</th><th>Projectile</th><th>Max. impact energy</th></tr></thead><tbody><tr><td><span class="cb_ ca">A₁–A₃</span></td><td>&lt; 130</td><td>30 × 19 mm / 0.625 kg</td><td><strong>310–2 000 J</strong></td></tr><tr><td><span class="cb_ cb">B₁–B₃</span></td><td>130–260</td><td>40 × 25 mm / 1.25 kg</td><td><strong>1 562–4 000 J</strong></td></tr><tr><td><span class="cb_ cc">C₁–C₃</span></td><td>260–500</td><td>50 × 30 mm / 2.50 kg</td><td><strong>3 124–8 000 J</strong></td></tr></tbody></table></div>
+<p class="need"><strong>For a quote we need:</strong> width × height (mm), resistance class or machine type, quantity. A drawing helps but can follow later.</p>
+</div></section>
+
+<section id="replacement" class="repl"><div class="w repl-g">
+<div>
+<div class="k" style="color:var(--accent)">Replacement</div>
+<h2>Polycarbonate ages. Your windows should not.</h2>
+<p>Cooling lubricants attack polycarbonate without any visible sign. After nine months of contact, a window can retain only around 60 % of its original retention capacity. That is why our windows keep the polycarbonate behind toughened glass — and why viewing windows should be replaced after five years at the latest.</p>
+<a class="btn" href="#contact" data-topic="replacement">Quote for replacement windows</a>
+</div>
+<div class="meter">
+<div class="bar"><div class="bar-l"><span>new window</span><b>100 %</b></div><div class="bar-t"><div class="bar-f" style="width:100%"></div></div></div>
+<div class="bar"><div class="bar-l"><span>after 9 months in coolant</span><b>~60 %</b></div><div class="bar-t"><div class="bar-f low" style="width:60%"></div></div></div>
+</div>
+</div></section>
+
+<section><div class="w">
+<div class="k">Documentation</div>
+<div class="docs"><div class=doc><h3>Declaration of conformity</h3><p>Supplied with every delivery.</p></div><div class=doc><h3>Tested build-up</h3><p>Our glazing composition was tested by the Military Technical Institute (VTÚ) in Slavičín, Czech Republic. Test report on request.</p></div><div class=doc><h3>EN ISO 23125 · EN ISO 16090-1</h3><p>Lathes and machining centres. We follow revisions of both standards.</p></div></div>
+</div></section>
+
+<section id="references" class="alt"><div class="w">
+<div class="k">References</div>
+<h2>Machine builders and plants we supply</h2>
+<div class="logos"><div class="lg"><span>FERMAT</span></div>
+<div class="lg"><span>Teijin Automotive</span></div>
+<div class="lg"><span>THK RHYTHM</span></div>
+<div class="lg"><span>DAKO-CZ</span></div>
+<div class="lg"><span>Slovácké strojírny</span></div></div>
+<p class="more"><b>Also supplied:</b> Škoda Auto · ZETOR TRACTORS · JULI Motorenwerk · ExperBuy Deutschland · GST Austria · TOS Čelákovice</p>
+</div></section>
+
+<section><div class="w">
+<div class="k">How it works</div>
+<div class="steps"><div class=step><h3>Enquiry</h3><p>Dimensions, class or machine type, quantity.</p></div><div class=step><h3>Quote</h3><p>Including shipping, within 1 working day.</p></div><div class=step><h3>Production</h3><p>4–6 weeks from order, depending on class and quantity.</p></div><div class=step><h3>Delivery</h3><p>EU courier, glass packaging, declaration of conformity.</p></div></div>
+<p class="ship">Shipping across the EU is quoted together with the windows. EU B2B invoices under reverse charge.</p>
+</div></section>
+
+<section id="contact" class="alt"><div class="w">
+<div class="k">Contact</div>
+<h2>Request a quote</h2>
+<div class="contact-g">
+<form id="qf" action="https://formspree.io/f/xojoqqpw" method="POST">
+<input type="hidden" name="_language" value="en">
+<input type="hidden" name="topic" id="topic" value="">
+<div class="fg">
+<div><label for="company">Company <span class=req>*</span></label><input id="company" name="company" required autocomplete="organization"></div>
+<div><label for="contact_name">Contact name <span class=req>*</span></label><input id="contact_name" name="contact" required autocomplete="name"></div>
+<div><label for="email">Email <span class=req>*</span></label><input id="email" type="email" name="email" required autocomplete="email"></div>
+<div><label for="phone">Phone (optional)</label><input id="phone" type="tel" name="phone" autocomplete="tel"></div>
+<div><label for="cls">Resistance class</label><select id="cls" name="resistance_class"><option value="">–</option><option>A₁ / A₂ / A₃</option><option>B₁ / B₂ / B₃</option><option>C₁ / C₂ / C₃</option><option>Not sure — tell us the machine</option></select></div>
+<div><label for="qty">Quantity (pcs)</label><input id="qty" type="number" name="quantity" min="1" placeholder="1"></div>
+</div>
+<label for="notes">Dimensions and details</label>
+<textarea id="notes" name="notes" placeholder="e.g. 520 × 380 mm, class B2, machine type …"></textarea>
+<button class="btn" type="submit">Send enquiry</button>
+<p class="small">Have a drawing? Send it to <a href="mailto:info@sklarnaleopold.cz">info@sklarnaleopold.cz</a> after submitting. We use your details only to answer this enquiry.</p>
+<div class="msg" id="msg"></div>
+</form>
+<div class="side">
+<p>Sklo Leopold s.r.o. is a glass workshop in Oslavany near Brno, Czech Republic, run by the same family since 1991. We laminate, bend and assemble technical safety glazing — machine viewing windows are our main product.</p>
+<dl>
+<dt>Email</dt><dd><a href="mailto:info@sklarnaleopold.cz">info@sklarnaleopold.cz</a></dd>
+<dt>Tel.</dt><dd><a href="tel:+420777716326">+420 777 716 326</a></dd>
+<dt>Company</dt><dd>Sklo Leopold s.r.o., Oslavany, Czech Republic</dd>
+<dt>VAT ID</dt><dd>CZ21989184</dd>
+</dl>
+</div>
+</div>
+</div></section>
+
+<footer><div class="w ft">
+<div><b>Leopold Glass</b> · Sklo Leopold s.r.o. · Oslavany, Czech Republic · CZ21989184</div>
+<div>Manufacturer of machine safety windows · EU delivery</div>
+</div></footer>
 
 <script>
-  function setLang(lang) {
-    document.querySelectorAll('[data-en]').forEach(el => {
-      const t = el.getAttribute('data-' + lang);
-      if (t) el.innerHTML = t;
-    });
-    document.querySelectorAll('.lang-btn').forEach(b => {
-      b.classList.toggle('active', b.textContent.trim().toLowerCase() === lang);
-    });
-    document.documentElement.lang = lang;
-  }
+document.querySelectorAll('[data-topic]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('topic').value=a.dataset.topic}));
+document.getElementById('qf').addEventListener('submit',async e=>{
+ e.preventDefault();const fm=e.target,m=document.getElementById('msg'),b=fm.querySelector('button');b.disabled=true;
+ try{const r=await fetch(fm.action,{method:'POST',body:new FormData(fm),headers:{Accept:'application/json'}});
+  if(!r.ok)throw 0;fm.querySelectorAll('input,select,textarea').forEach(x=>{if(x.type!=='hidden')x.value=''});
+  m.className='msg ok';m.textContent='Thank you — your enquiry has arrived. We will reply within 1 working day.';
+  window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'generate_lead',language:'en'});
+  if(typeof gtag==='function')gtag('event','generate_lead',{language:'en'});
+ }catch(_){m.className='msg err';m.innerHTML='Sending failed. Please email us at <a href="mailto:info@sklarnaleopold.cz">info@sklarnaleopold.cz</a>.';b.disabled=false}
+});
 </script>
 </body>
 </html>
